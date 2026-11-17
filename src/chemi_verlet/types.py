@@ -55,7 +55,7 @@ class SimulationBox:
         if det <= 0.0:
             raise ValueError(f"Simulation box must be right-handed with positive volume, got det={det}")
         self.vectors = arr.copy()
-        self.inv_vectors = np.linalg.inv(self.vectors)
+        self.inv_vectors = np.asarray(np.linalg.inv(self.vectors), dtype=np.float64)
         self.volume = det
         off_diag = self.vectors - np.diag(np.diag(self.vectors))
         self.is_orthorhombic = bool(np.all(np.abs(off_diag) < 1e-12))
@@ -98,7 +98,7 @@ class SimulationBox:
 
     def lengths(self) -> FloatArray:
         """Return Euclidean lengths (nm) of the three lattice vectors."""
-        return np.linalg.norm(self.vectors, axis=0)
+        return np.asarray(np.linalg.norm(self.vectors, axis=0), dtype=np.float64)
 
     def scaled(self, factor: float | FloatArray) -> "SimulationBox":
         """Return a new box scaled isotropically or anisotropically along axes."""

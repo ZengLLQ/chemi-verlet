@@ -56,7 +56,7 @@ def compute_rmsf(trajectory: Trajectory, atom_indices: Optional[Sequence[int]] =
         aligned[t] = p_c @ rot.T + np.mean(ref, axis=0)
     mean_pos = np.mean(aligned, axis=0)
     sq_dev = np.sum((aligned - mean_pos[None, :, :]) ** 2, axis=2)
-    return np.sqrt(np.mean(sq_dev, axis=0))
+    return np.asarray(np.sqrt(np.mean(sq_dev, axis=0)), dtype=np.float64)
 
 
 def compute_radius_of_gyration(positions: FloatArray, masses: FloatArray) -> float:
